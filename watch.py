@@ -146,6 +146,11 @@ def check(topic, test=False):
             lines.append("Heads up: lecture 200 shows full right now.")
         lines.append("Tap to open Student Center.")
         send(topic, f"{COURSE}: spot open!", "\n".join(lines), 5)
+    # Say so when a tutorial you were alerted about fills up again.
+    closed = [n for n in state["alerted"] if n in WANTED and n not in open_now]
+    if closed:
+        send(topic, f"{COURSE}: spot closed",
+             "\n".join(f"Tutorial {WANTED[n]} is full again." for n in closed))
     state["alerted"] = open_now
     save_state(state)
     return True
